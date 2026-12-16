@@ -1,83 +1,187 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
+<!DOCTYPE html>
+<html lang="en" class="pf-html">
 
 <head>
-  <link rel="stylesheet" href="stylesheet.css">
-  <title>Projects</title>
-  <meta name="Projects" http-equiv="Content-Type" content="Projects">
+  <meta charset="UTF-8">
+  <title>Projects | Anaum Ghori</title>
+  <meta name="description" content="Projects by Anaum Ghori: GPU kernels, inference systems, and reinforcement learning.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;600;700&family=Jersey+15&family=Pixelify+Sans:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      var wallpaper = localStorage.getItem('pfWallpaper');
+      if (wallpaper) {
+        document.documentElement.style.setProperty('--pf-bg-custom', wallpaper);
+      }
+    })();
+  </script>
 </head>
- 
-<body>
-<table class="page-shell" width="900" border="0" align="center" border="0" cellspacing="0" cellpadding="20">
-  <tr><td>
 
-<table class="page-header" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-  <tr>
-    <td align="left">
-      <a href="index.html" style="text-decoration:none;display:inline-block;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </td>
-    <td align="right">
-      <button id="theme-toggle" onclick="toggleTheme()" style="background:none;border:none;cursor:pointer;padding:0;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
-        </svg>
-      </button>
-    </td>
-  </tr>
-</table>
+<body class="pf-body">
+  <div class="pf-shell">
+    <div class="pf-desktop pf-desktop-projects">
 
-<table class="blog-list" width="100%" align="center" border="0" cellspacing="0" cellpadding="15" style="margin-top: 30px;">
-  <tr>
-    <td class="blog-list-summary" width="100%" valign="middle">
-      <p><heading>CodeAgent-RL: Replication of the RL pipeline described in the Composer 2 report for tool-using code agents</heading><br><span style="display:block; height:8px;"></span>
-      Hermes-4-14B, vLLM, DeepSpeed ZeRO-3, PyTorch Distributed, GRPO / Dr. GRPO, Modal<br>
-      <span style="display:block; height:8px;"></span>
-      <a href="blog_template.html?slug=CodeAgent-RL">Read the blog post</a> &nbsp;|&nbsp;
-      <a href="https://github.com/anaumghori/CodeAgent-RL">Code on GitHub</a><br>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td class="blog-list-summary" width="100%" valign="middle">
-      <p><heading>Toward a 6+ TB/s CuTeDSL MXFP8 Quantizer for Blackwell</heading><br><span style="display:block; height:8px;"></span>
-      Against expectations, this worked somehow<br>
-      <span style="display:block; height:8px;"></span>
-      <a href="https://github.com/anaumghori/MXFP8-quantizer">Code on GitHub</a><br>
-      </p>
-    </td>
-  </tr>
-</table>
-  </td></tr>
-</table>
-<script>
-  function toggleTheme() {
-    var body = document.body;
-    var btn = document.getElementById('theme-toggle');
-    if (body.classList.contains('dark-mode')) {
-      body.classList.remove('dark-mode');
-      btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-      localStorage.setItem('theme', 'light');
-    } else {
-      body.classList.add('dark-mode');
-      btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
-      localStorage.setItem('theme', 'dark');
-    }
-  }
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    document.getElementById('theme-toggle').innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
-  } else {
-    document.getElementById('theme-toggle').innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-  }
-</script>
+      <div class="pf-controls">
+        <div class="pf-theme-wrap">
+          <button type="button" class="pf-theme-btn" id="pf-theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="pf-icon-moon" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+              <path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M160 136c0-30.62 4.51-61.61 16-88C99.57 81.27 48 159.32 48 248c0 119.29 96.71 216 216 216 88.68 0 166.73-51.57 200-128-26.39 11.49-57.38 16-88 16-119.29 0-216-96.71-216-216z"></path>
+            </svg>
+            <svg class="pf-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="pf-color-wrap">
+          <button type="button" class="pf-color-btn" id="pf-color-toggle" aria-label="Change background color" aria-expanded="false" title="Change background color">
+            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="19" width="19" xmlns="http://www.w3.org/2000/svg">
+              <path fill="none" stroke-miterlimit="10" stroke-width="32" d="M430.11 347.9c-6.6-6.1-16.3-7.6-24.6-9-11.5-1.9-15.9-4-22.6-10-14.3-12.7-14.3-31.1 0-43.8l30.3-26.9c46.4-41 46.4-108.2 0-149.2-34.2-30.1-80.1-45-127.8-45-55.7 0-113.9 20.3-158.8 60.1-83.5 73.8-83.5 194.7 0 268.5 41.5 36.7 97.5 55 152.9 55.4h1.7c55.4 0 110-17.9 148.8-52.4 14.4-12.7 11.99-36.6.1-47.7z"></path>
+              <circle cx="144" cy="208" r="32"></circle>
+              <circle cx="152" cy="311" r="32"></circle>
+              <circle cx="224" cy="144" r="32"></circle>
+              <circle cx="256" cy="367" r="48"></circle>
+              <circle cx="328" cy="144" r="32"></circle>
+            </svg>
+          </button>
+          <div class="pf-palette" id="pf-palette" role="menu" aria-label="Background colors">
+            <button type="button" class="pf-swatch pf-swatch-reset" data-color="" aria-label="Default background color" title="Default">
+              <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="13" width="13" xmlns="http://www.w3.org/2000/svg">
+                <path fill="none" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M320 146s24.36-12-64-12a160 160 0 1 0 160 160"></path>
+                <path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="m256 58 80 80-80 80"></path>
+              </svg>
+            </button>
+            <button type="button" class="pf-swatch" data-color="#FE87A4" style="--c:#FE87A4" aria-label="Pink background" title="Pink"></button>
+            <button type="button" class="pf-swatch" data-color="#94EE9C" style="--c:#94EE9C" aria-label="Lime background" title="Lime"></button>
+            <button type="button" class="pf-swatch" data-color="#FAC951" style="--c:#FAC951" aria-label="Orange background" title="Orange"></button>
+            <button type="button" class="pf-swatch" data-color="#FFF982" style="--c:#FFF982" aria-label="Yellow background" title="Yellow"></button>
+            <button type="button" class="pf-swatch" data-color="#1CBFC1" style="--c:#1CBFC1" aria-label="Blue background" title="Blue"></button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pf-tabs" aria-label="Sections">
+        <a class="pf-tab pf-tab-home" href="index.html">home<span class="pf-tab-x">x</span></a>
+        <a class="pf-tab pf-tab-projects" href="projects_page.html" aria-current="page">projects<span class="pf-tab-x">x</span></a>
+      </nav>
+
+      <main class="pf-window pf-projects-window">
+        <div class="pf-window-header">
+          <div class="pf-dots">
+            <span class="pf-dot-close"></span>
+            <span class="pf-dot-min"></span>
+            <span class="pf-dot-max"></span>
+          </div>
+        </div>
+
+        <div class="pf-window-body">
+          <h1 class="pf-title"><span id="pf-typewriter" data-text="Projects">Projects</span><span class="pf-cursor" aria-hidden="true"></span></h1>
+
+          <div class="pf-cards-wrap">
+            <button type="button" class="pf-carousel-btn pf-prev" id="pf-carousel-prev" aria-label="Previous projects" title="Previous projects">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+            <div class="pf-cards">
+              <div class="pf-cards-track" id="pf-cards-track">
+            <article class="pf-card" aria-label="Project: LTX-2.5 Inference">
+              <div class="pf-card-deco pf-deco-note" aria-hidden="true">
+                <span class="pf-deco-path"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>ltx-2.5</span>
+                <span class="pf-deco-right">
+                  <span class="pf-deco-minidots"><i></i><i></i><i></i></span>
+                </span>
+              </div>
+              <div class="pf-card-content">
+                <h2 class="pf-card-title">
+                  LTX-2.5 Inference
+                </h2>
+                <p class="pf-card-desc">Developed an inference engine for LTX-2.5, a diffusion transformer that generates video with synchronized audio from text or reference-image prompts, targeting two RTX PRO 6000 Blackwell GPUs. The engine reduces the cost of repeated transformer evaluations through SageAttention INT8/FP8 attention kernels, compiled transformer blocks, fused QKV projections, step-level residual caching, and low-precision projections in FP8 and NVFP4 SVDQuant (calibrated per layer, with a rank-32 outlier branch and autotuned FlashInfer kernels). It serves requests with data parallelism and pipeline parallelism.</p>
+                <div class="pf-card-cta">
+                  <a class="pf-github-btn" href="https://github.com/anaumghori/LTX-2.5-inference" target="_blank" rel="noopener noreferrer">Code on GitHub &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pf-card" aria-label="Project: Fused FP8 GEMM Kernel">
+              <div class="pf-card-deco pf-deco-note" aria-hidden="true">
+                <span class="pf-deco-path"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="1.5"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg>fp8_kernel</span>
+                <span class="pf-deco-right">
+                  <span class="pf-deco-minidots"><i></i><i></i><i></i></span>
+                </span>
+              </div>
+              <div class="pf-card-content">
+                <h2 class="pf-card-title">
+                  FP8 GEMM + NVLink SHARP
+                </h2>
+                <p class="pf-card-desc">Developed a fused FP8 GEMM kernel for H100 GPUs in CuTeDSL that combines matrix multiplication, dequantization, and the cross-GPU all-reduce into one kernel launch, targeting row-parallel layers (attention output and MLP down-projections) in tensor-parallel models. The kernel uses a persistent, warp-specialized design with TMA loads and multicast, FP8 Tensor Core math with periodic FP32 accumulation on CUDA cores, and dedicated reduction warps that sum finished output tiles inside the NVLink switch using NVLink SHARP (multimem) while later tiles are still computing.</p>
+                <div class="pf-card-cta">
+                  <a class="pf-github-btn" href="https://github.com/anaumghori/fp8-gemm-nvls-reduce" target="_blank" rel="noopener noreferrer">Code on GitHub &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pf-card" aria-label="Project: MXFP8 Quantizer">
+              <div class="pf-card-deco pf-deco-note" aria-hidden="true">
+                <span class="pf-deco-path"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>mxfp8_quantizer</span>
+                <span class="pf-deco-right">
+                  <span class="pf-deco-minidots"><i></i><i></i><i></i></span>
+                </span>
+              </div>
+              <div class="pf-card-content">
+                <h2 class="pf-card-title">
+                  MXFP8 Quantizer
+                </h2>
+                <p class="pf-card-desc">Developed an MXFP8 quantizer in CuTeDSL for Blackwell GPUs, benchmarked on a B200. The kernel converts FP16 or BF16 matrices into an FP8 E4M3 payload plus one UE8M0 scale byte (a power-of-two scale stored as an 8-bit exponent) for every 1x32 block of values along the K dimension. It writes the scales directly into the packed layout that Blackwell's block-scaled Tensor Cores (tcgen05.mma) require, which removes the separate repacking pass and lets a downstream block-scaled GEMM consume the output as is. The kernel sustains about 6.4 TB/s of effective memory bandwidth on large problems</p>
+                <div class="pf-card-cta">
+                  <a class="pf-github-btn" href="https://github.com/anaumghori/MXFP8-quantizer" target="_blank" rel="noopener noreferrer">Code on GitHub &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pf-card" aria-label="Project: CodeAgent-RL">
+              <div class="pf-card-deco pf-deco-note" aria-hidden="true">
+                <span class="pf-deco-path"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"></path></svg>rl_pipeline</span>
+                <span class="pf-deco-right">
+                  <span class="pf-deco-minidots"><i></i><i></i><i></i></span>
+                </span>
+              </div>
+              <div class="pf-card-content">
+                <h2 class="pf-card-title">
+                  CodeAgent-RL
+                </h2>
+                <p class="pf-card-desc">Built CodeAgent-RL, a reinforcement learning pipeline for tool-using code agents that replicates the core design of the Composer 2 technical report. The system post-trains Hermes-4-14B on three H200 GPUs, with a long-lived vLLM engine generating rollouts on one GPU while two GPUs train concurrently under DeepSpeed ZeRO-3 (a technique that shards parameters, gradients, and optimizer states across GPUs). Each prompt produces four rollouts, which are scored and trained with Dr. GRPO, a group-relative policy optimization variant that subtracts the group mean reward without dividing by its standard deviation.</p>
+                <div class="pf-card-cta">
+                  <a class="pf-github-btn" href="https://github.com/anaumghori/CodeAgent-RL" target="_blank" rel="noopener noreferrer">Code on GitHub &#8599;</a>
+                </div>
+              </div>
+            </article>
+
+              </div>
+            </div>
+            <button type="button" class="pf-carousel-btn pf-next" id="pf-carousel-next" aria-label="Next projects" title="Next projects">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <div class="pf-carousel-dots" id="pf-carousel-dots" aria-label="Project positions"></div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="portfolio.js"></script>
 </body>
 
 </html>
