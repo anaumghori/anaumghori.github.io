@@ -293,8 +293,8 @@ html.dark .pf-theme-btn .pf-icon-moon {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 240px;
-  height: 300px;
+  min-height: 300px;
+  height: auto;
   z-index: 2;
 }
 
@@ -336,6 +336,7 @@ html.dark .pf-theme-btn .pf-icon-moon {
   position: relative;
   width: 100%;
   flex: 1 1 auto;
+  padding-bottom: 24px;
 }
 
 /* Title */
@@ -401,7 +402,8 @@ html.dark .pf-cursor {
 
 .pf-photo-window {
   position: absolute;
-  top: -24px;
+  top: calc(50% - 17.5px);
+  transform: translateY(-50%);
   right: 20px;
   width: 250px;
   height: 274px;
@@ -529,7 +531,7 @@ html.dark .pf-cursor {
 
 .pf-social-box {
   position: absolute;
-  top: 267px;
+  top: 295px;
   left: 90px;
   width: 195px;
   height: 58px;
@@ -902,19 +904,29 @@ html.dark .pf-social-content a {
   }
 }
 
-@media (max-width: 1150px) and (min-width: 801px) {
+@media (max-width: 1150px) and (min-width: 861px) {
   .pf-social-box {
-    top: 310px;
+    top: 325px;
+  }
+}
+
+@media (max-width: 860px) and (min-width: 831px) {
+  .pf-social-box {
+    top: 350px;
+  }
+}
+
+@media (max-width: 830px) and (min-width: 801px) {
+  .pf-social-box {
+    top: 385px;
   }
 }
 
 @media (max-width: 1033px) and (min-width: 801px) {
   .pf-photo-window {
-    top: 0;
     right: 20px;
     width: 230px;
     height: 254px;
-    margin-top: 0;
   }
 
   .pf-photo-content {
@@ -1015,6 +1027,7 @@ html.dark .pf-social-content a {
     height: 264px;
     margin: 0 auto;
     flex: 0 0 auto;
+    transform: none;
   }
 
   .pf-photo-content {
