@@ -147,6 +147,10 @@
     };
 
     var updateCarousel = function () {
+      if (visibleCards() === 1) {
+        carouselTrack.style.transform = 'none';
+        return;
+      }
       var max = maxCarouselIndex();
       if (carouselIndex > max) carouselIndex = max;
       if (carouselIndex < 0) carouselIndex = 0;

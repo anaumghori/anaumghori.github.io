@@ -616,6 +616,40 @@ html.dark .pf-social-content a {
   transform: scale(1.12);
 }
 
+.pf-resume-sticker {
+  position: absolute;
+  left: 300px;
+  top: 270px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #FFF982;
+  color: #000;
+  border: 1.5px solid #000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #000;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+
+.pf-resume-sticker svg {
+  display: block;
+}
+
+.pf-resume-sticker:hover {
+  background: #94EE9C;
+  color: #000;
+  transform: rotate(0) translateY(-2px);
+  box-shadow: 4px 4px 0 #000;
+}
+
 /* Projects page */
 
 .pf-projects-window {
@@ -724,6 +758,7 @@ html.dark .pf-social-content a {
   position: relative;
   flex: 0 0 calc((100% - 64px) / 3);
   min-width: 0;
+  max-width: 100%;
   min-height: 360px;
   background: var(--pf-panel);
   border: 2px solid #000;
@@ -832,6 +867,7 @@ html.dark .pf-social-content a {
   font-size: 14px;
   font-family: Inter, sans-serif;
   line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
 .pf-card-cta {
@@ -893,6 +929,10 @@ html.dark .pf-social-content a {
 @media (max-width: 1150px) and (min-width: 801px) {
   .pf-social-box {
     top: 310px;
+  }
+
+  .pf-resume-sticker {
+    top: 313px;
   }
 }
 
@@ -1048,8 +1088,17 @@ html.dark .pf-social-content a {
     position: static;
     width: 100%;
     display: flex;
+    align-items: center;
     justify-content: center;
     margin-top: 14px;
+  }
+
+  .pf-resume-sticker {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-left: 14px;
+    transform: rotate(-2deg) translateY(-3px);
   }
 
   .pf-social-box {
@@ -1081,20 +1130,34 @@ html.dark .pf-social-content a {
   }
 
   .pf-cards-wrap {
-    padding: 24px 40px 8px;
+    padding: 24px 4px 8px;
+  }
+
+  .pf-cards {
+    overflow: visible;
+    padding: 0;
+    margin: 0;
   }
 
   .pf-cards-track {
+    flex-direction: column;
     gap: 24px;
+    transform: none !important;
   }
 
-  .pf-carousel-btn {
-    width: 34px;
-    height: 34px;
+  .pf-carousel-btn,
+  .pf-carousel-dots {
+    display: none;
   }
 
   .pf-card {
-    flex: 0 0 100%;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .pf-card-content {
+    padding: 14px;
   }
 }
 
